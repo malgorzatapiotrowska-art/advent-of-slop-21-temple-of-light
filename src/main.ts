@@ -44,7 +44,7 @@ const start = (): void => {
   canvas.setAttribute('role', 'img');
   canvas.setAttribute('aria-label', 'A temple whose columns are giant mushrooms. A round window glows at the far end.');
 
-  const { scene, columns, stoneGlow, pilgrim } = buildWorld(light);
+  const { scene, columns, undergrowth, stoneGlow, pilgrim } = buildWorld(light);
   const camera = new THREE.PerspectiveCamera(56, 1, 0.1, 400);
   const target = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: light ? 2 : 4 });
   const composer = new EffectComposer(renderer, target);
@@ -162,9 +162,26 @@ const start = (): void => {
     if (!still || event.type === 'pointercancel') return;
     aim(event);
     const i = pick();
+    // A smaller mushroom in front answers with a ring of light, and passes it on to the nearest giant still asleep.
+    let reach = ray.intersectObjects(targets, false)[0]?.distance ?? 90, small = -1;
+    undergrowth.forEach(({ root, cap }, k) => {
+      const far = cap.center.distanceTo(camera.position);
+      const hit = ray.ray.intersectsSphere(cap) || ray.ray.distanceSqToSegment(root, cap.center) < (cap.radius * 0.3) ** 2;
+      if (hit && far < reach) { reach = far; small = k; }
+    });
+    const found = undergrowth[small];
+    if (found) {
+      organ.start();
+      const { x, z } = found.root;
+      shared.uTouch.value.set(x, 0, z, 0);
+      organ.bell(small % 12, 0.16, THREE.MathUtils.clamp(x / 10, -1, 1));
+      const away = (column: { x: number; z: number }): number => Math.hypot(column.x - x, column.z - z);
+      const near = columns.reduce((best, column, k) => (away(column) < away(columns[best]!) ? k : best), 0);
+      if (columns[near]!.age < 0) wake(near);
+      return;
+    }
     if (i >= 0) { wake(i); return; }
     organ.start();
-    ray.setFromCamera(at, camera);
     if (ray.ray.intersectPlane(floor, spot) && spot.distanceTo(camera.position) < 60) {
       shared.uTouch.value.set(spot.x, 0, spot.z, 0);
       organ.bell(Math.floor(Math.abs(spot.x * 3 + spot.z * 5)) % 12, 0.1, THREE.MathUtils.clamp(spot.x / 10, -1, 1));

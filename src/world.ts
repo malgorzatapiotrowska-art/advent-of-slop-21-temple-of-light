@@ -240,7 +240,10 @@ const buildSpores = (scene: THREE.Scene, count: number): void => {
   scene.add(spores);
 };
 
-const buildUndergrowth = (scene: THREE.Scene, columns: Column[], count: number): void => {
+// Where a smaller mushroom really stands once the shader has bent it, for touching.
+export type Small = { root: THREE.Vector3; cap: THREE.Sphere };
+
+const buildUndergrowth = (scene: THREE.Scene, columns: Column[], count: number): Small[] => {
   // Two builds of mushroom: a bell and a parasol.
   const build = (flat: number): THREE.BufferGeometry => mergeGeometries([
     surface(9, 7, 0, (u, t) => { const r = 0.045 + 0.035 * Math.exp(-t * 6); return [Math.cos(u * TAU) * r, t * 0.93, Math.sin(u * TAU) * r]; }),
@@ -268,6 +271,7 @@ const buildUndergrowth = (scene: THREE.Scene, columns: Column[], count: number):
     }
     if (free(x, z)) plants.push({ x, z, tall });
   }
+  const places: Small[] = [];
   [0, 1].forEach((flat) => {
     const mine = plants.filter((_, i) => i % 2 === flat);
     const geometry = build(flat);
@@ -279,7 +283,12 @@ const buildUndergrowth = (scene: THREE.Scene, columns: Column[], count: number):
       turn.setFromAxisAngle(up, rnd() * TAU);
       matrix.compose(new THREE.Vector3(x, height(x, z) - 0.05, z), turn, new THREE.Vector3(wide, tall, wide));
       mesh.setMatrixAt(i, matrix);
-      seeds.push(rnd(), between(-1, 1), between(-1, 1), 0);
+      const phase = rnd(), leanX = between(-1, 1), leanZ = between(-1, 1);
+      seeds.push(phase, leanX, leanZ, 0);
+      places.push({
+        root: new THREE.Vector3().setFromMatrixPosition(matrix),
+        cap: new THREE.Sphere(new THREE.Vector3(leanX * 0.27, 0.86, leanZ * 0.27).applyMatrix4(matrix), wide * (0.25 + flat * 0.13)),
+      });
       const pick = rnd();
       color.setHSL(pick < 0.62 ? between(0.4, 0.5) : pick < 0.85 ? between(0.07, 0.12) : between(0.88, 0.97), 0.85, 0.56);
       tints.push(color.r, color.g, color.b);
@@ -289,6 +298,7 @@ const buildUndergrowth = (scene: THREE.Scene, columns: Column[], count: number):
     mesh.frustumCulled = false;
     scene.add(mesh);
   });
+  return places;
 };
 
 const buildRose = (scene: THREE.Scene): void => {
@@ -374,7 +384,7 @@ export const buildWorld = (light: boolean) => {
 
   const columns = saints.map((_, i) => buildColumn(scene, i));
   buildRose(scene);
-  buildUndergrowth(scene, columns, light ? 420 : 760);
+  const undergrowth = buildUndergrowth(scene, columns, light ? 420 : 760);
   buildDrops(scene, columns);
   buildSpores(scene, light ? 1300 : 2600);
   const { stoneGlow } = buildPath(scene);
@@ -392,5 +402,5 @@ export const buildWorld = (light: boolean) => {
   water.position.set(0, 0, 0);
   Object.assign((water.material as THREE.ShaderMaterial).uniforms, shared, { uHop: hop });
   scene.add(water);
-  return { scene, columns, stoneGlow, pilgrim };
+  return { scene, columns, undergrowth, stoneGlow, pilgrim };
 };
