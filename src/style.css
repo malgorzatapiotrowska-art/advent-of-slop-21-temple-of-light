@@ -1,0 +1,26 @@
+:root { color-scheme: dark; --paper: #f3e9d0; --lamp: #ffc062; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #020807; color: var(--paper); font-family: 'IM Fell Double Pica', Georgia, serif; }
+#app, canvas { position: fixed; inset: 0; width: 100%; height: 100%; }
+canvas { display: block; touch-action: none; cursor: default; outline: none; }
+canvas.over { cursor: pointer; }
+h1 { position: fixed; top: max(1.1rem, env(safe-area-inset-top)); left: 1.4rem; margin: 0; font-size: 1.45rem; font-weight: 400; pointer-events: none; text-shadow: 0 0 1.2rem #000; }
+.verse { position: fixed; left: 1.4rem; bottom: 4.6rem; width: min(24rem, 40vw); margin: 0; pointer-events: none; opacity: 0; transition: opacity 1s; text-shadow: 0 0 .5rem #000, 0 0 1.6rem #000; text-wrap: balance; }
+.verse.on { opacity: 1; }
+.verse b { display: block; font-size: clamp(1.5rem, 3.4vw, 2.1rem); font-weight: 400; font-style: italic; line-height: 1.15; }
+.verse span { font-size: 1.1rem; line-height: 1.35; }
+button { min-width: 2.75rem; min-height: 2.75rem; padding: .3rem .9rem; border: 0; background: none; color: var(--paper); font: inherit; font-size: 1.1rem; cursor: pointer; text-shadow: 0 0 .5rem #000, 0 0 1rem #000; }
+button:hover { color: var(--lamp); }
+button:focus-visible { outline: 2px solid var(--lamp); outline-offset: -4px; }
+.sound, .sleep { position: fixed; bottom: max(1.3rem, env(safe-area-inset-bottom)); }
+.sound { right: .6rem; }
+.sleep { left: .6rem; }
+.sleep[hidden] { display: none; }
+.keys { position: fixed; top: 4rem; left: .6rem; display: flex; flex-direction: column; align-items: flex-start; clip-path: inset(50%); }
+.keys:focus-within { clip-path: none; background: #020807cc; }
+.keys button { min-height: 2rem; font-size: 1rem; }
+.sorry { position: fixed; inset: 0; display: grid; place-content: center; padding: 2rem; text-align: center; font-size: 1.3rem; }
+@media (max-width: 640px) {
+  h1 { top: 3rem; left: 1rem; font-size: 1.3rem; }
+  .verse { bottom: 5rem; left: 1.25rem; width: calc(100vw - 2.5rem); text-align: center; }
+}
