@@ -4,7 +4,7 @@
 
 A cathedral grown from mushrooms. Twelve giant ones hold up the vault, and the round window is the underside of the oldest. Touch a mushroom and light climbs its stem, opens along the gills and fills one petal of the window. A small pilgrim takes one step across the water for each. Wake all twelve and the window catches fire.
 
-- Click or tap a mushroom to wake it. Touch it again to ring it.
+- Click or tap a giant mushroom to wake it. Touch it again to ring it. The small ones pass your touch on to the nearest giant.
 - Touch the ground or the water to send out a ring of light. Drag to look around.
 - With a keyboard, press Tab for a list of the twelve.
 - Add `?awake` to the address to arrive when everything is lit.
