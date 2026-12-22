@@ -1,32 +1,25 @@
-# My Advent of AI Slop entry
+# Temple of light
 
-A template for [Advent of AI Slop](https://advent-of-slop.quesma.com): one small web page a day, 1 to 24 December
-2026, built with any AI tool and published on your own GitHub Pages. One copy of this template per day.
+[Enter the temple](https://malgorzatapiotrowska-art.github.io/advent-of-slop-21-temple-of-light/) · Day 21 of [Advent of AI Slop](https://advent-of-slop.quesma.com/day/21/)
 
-1. **Use this template** (the green button above) to make your own copy. Owner: you. Visibility: public. Name: the
-   one shown behind the day's door, such as `advent-of-slop-01-living-fishtank`.
-2. Switch on publishing, as below.
-3. Tell your coding agent what you want to build, and give it the instructions shown next to the day's idea.
+A cathedral grown from mushrooms. Twelve giant ones hold up the vault, and the round window is the underside of the oldest. Touch a mushroom and light climbs its stem, opens along the gills and fills one petal of the window. A small pilgrim takes one step across the water for each. Wake all twelve and the window catches fire.
 
-## Publishing
+- Click or tap a mushroom to wake it. Touch it again to ring it.
+- Touch the ground or the water to send out a ring of light. Drag to look around.
+- With a keyboard, press Tab for a list of the twelve.
+- Add `?awake` to the address to arrive when everything is lit.
 
-Every push to `main` publishes the page at `https://<you>.github.io/<repository>/`. GitHub needs it switched on
-once per repository:
+Each column carries the name of a real mushroom that glows in the dark. The shapes, colours and sizes are invented.
 
-- **Settings > Pages > Source: GitHub Actions**
-- or, with the GitHub CLI: `gh api -X POST "repos/{owner}/{repo}/pages" -f build_type=workflow`
+## Sources
 
-If a "Publish" run failed before that, open it in the **Actions** tab and press **Re-run all jobs**.
+- Species: [List of bioluminescent fungi](https://en.wikipedia.org/wiki/List_of_bioluminescent_fungi) and [New glowing mushroom species named after Mozart's Requiem](https://sfsu.edu/news/2009/fall/13.html), San Francisco State University.
+- [three.js](https://threejs.org) draws the scene.
+- Typeface: [IM Fell Double Pica](https://fontsource.org/fonts/im-fell-double-pica), by Igino Marini.
+- [Quesma starter](https://github.com/QuesmaOrg/advent-of-slop-template): the badge and the publishing workflow.
 
-## More
+There are no image, model or sound files. The mushrooms, the glass and the water are geometry and shaders, and the bells, drone and choir are synthesized in the browser.
 
-Step by step, from no GitHub account at all: [how to start](https://advent-of-slop.quesma.com/start/).
+## How it was made
 
-It is Vite and TypeScript with pnpm, and a workflow that publishes every push to `main`. What you build is yours
-to choose. Details for you and your agent: [AGENTS.md](AGENTS.md).
-
-```sh
-pnpm install
-pnpm dev      # http://localhost:5173/
-pnpm build
-```
+Claude Opus 5.6 in Claude Code wrote it from the prompt "create a masterpiece, I want magic and mushrooms", and tested it in Chrome at desktop and phone sizes. Exact token usage was not available.
